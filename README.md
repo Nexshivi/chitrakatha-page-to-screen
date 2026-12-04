@@ -1,80 +1,103 @@
-# Chitrakatha (Python)
+# Chitrakatha 🎬📖
 
-Indian films and TV shows, book-to-screen search, reading lists, reviews and moderation.
-Backend: Python (Flask + SQLite). Frontend: HTML, CSS and JavaScript in `static/`.
+Where movies, TV shows and books meet through storytelling. Chitrakatha helps you discover Indian films and shows, and find screen adaptations of books.
 
-## Run it
-You need Python 3.10 or newer. In this folder:
+## Features
+- Search and browse Indian movies and TV shows by language
+- Find screen adaptations of books, with cast and similar titles
+- Search book names in English or Indian scripts, with spelling correction for listed books
+- Reading lists and a streaming service filter
+- Watchlist, reviews and personal dashboard
+- Email or Google login, with password reset
+- Review reporting and moderation tools
+- Light and dark mode, responsive on phones, tablets and desktops
 
-    python -m venv .venv
-    .venv\Scripts\activate            # Windows
-    source .venv/bin/activate         # macOS / Linux
-    pip install -r requirements.txt
-    copy .env.example .env            # macOS / Linux: cp .env.example .env
-    python app.py
+## Built With
+- **Frontend:** HTML, CSS, JavaScript (in `static/`)
+- **Backend:** Python, Flask, SQLite
+- **Data sources:** TMDB, Open Library, Wikidata
 
-Fill in `.env` (TMDB key, email, SECRET_KEY), then open http://localhost:3000
+## How It Works
+1. The browser loads `static/index.html` and `static/app.js`.
+2. `app.js` asks the Python backend for data, such as a movie search.
+3. The backend gets the data from TMDB or the database and sends it back.
+4. `app.js` shows it on the page.
 
-Check the hand-added book list against TMDB (do this once):
+The backend keeps your TMDB API key hidden from visitors.
 
-    python check_books.py
+## Project Structure
+```
+├── app.py            # Web server and routes
+├── auth.py           # Login, registration, password reset
+├── books.py          # Book-to-screen matching
+├── titles.py         # Movie and TV search
+├── sources.py        # Calls to outside services
+├── db.py             # Database
+├── check_books.py    # Checks the book list against TMDB
+├── data/
+│   ├── curated.json  # Books and their adaptations
+│   └── lists.json    # Reading lists
+├── static/
+│   ├── index.html    # Page skeleton
+│   ├── app.js        # Page content and interactions
+│   ├── theme.js      # Light and dark mode
+│   ├── styles.css    # Design
+│   ├── logo.svg      # Logo
+│   └── fonts/        # Nunito font
+├── requirements.txt  # Python packages
+└── .env.example      # Settings template
+```
 
-Fix any MISSING line in `data/curated.json`.
+## Getting Started
+You need Python 3.10 or newer and a free [TMDB API key](https://www.themoviedb.org/settings/api).
 
-## Accounts
-Readers can register with email and password, or use Google (optional).
+1. Download or clone this repository and open a terminal in its folder.
+2. Create a virtual environment:
+   ```
+   python -m venv .venv
+   ```
+3. Activate it:
+   - Windows: `.venv\Scripts\activate`
+   - macOS/Linux: `source .venv/bin/activate`
+4. Install the packages:
+   ```
+   pip install -r requirements.txt
+   ```
+5. Copy `.env.example` to `.env`, then fill in `TMDB_API_KEY`, `CONTACT` (your email) and `SECRET_KEY` (a long random text). To make one:
+   ```
+   python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+6. (Optional) Check the book list against TMDB:
+   ```
+   python check_books.py
+   ```
+7. Start the website:
+   ```
+   python app.py
+   ```
+8. Open http://localhost:3000
 
-- **Forgot password:** fill in the SMTP settings in `.env` to send real emails (use your email
-  provider's SMTP details). Without them, a local test server prints the reset link in the terminal.
-  With HTTPS=1 nothing is printed.
-- **Moderator account:** put your email in ADMIN_EMAILS. If you register with a password, use
-  "Forgot password" once. That proves the address is yours, then log in to see "Moderate".
-- **Upgrading from the previous version:** back up `instance/app.db`, copy over your `.env`, and add
-  the new settings from `.env.example`. The database upgrades itself on first start.
+Never upload your `.env` file to GitHub.
 
-## Turn on Google sign-in (optional)
-1. Open https://console.cloud.google.com, create a project, and set up the OAuth consent screen.
-2. Under Credentials, create an OAuth client ID of type "Web application".
-3. Add Authorised JavaScript origins: `http://localhost` and `http://localhost:3000`
-   (later, your https address).
-4. Put the client ID in `.env` as GOOGLE_CLIENT_ID and your own Gmail in ADMIN_EMAILS.
-5. Restart. Sign in with that Gmail and a "Moderate" link appears.
+### Optional Settings
+- **Google login:** set `GOOGLE_CLIENT_ID`, and add `http://localhost` and `http://localhost:3000` as authorised JavaScript origins in Google Cloud.
+- **Password reset emails:** fill in the `SMTP_*` values. Without them, the reset link prints in the terminal during local testing.
+- **Moderator access:** put your email in `ADMIN_EMAILS`. If you registered with a password, use "Forgot password" once to verify the email.
 
-Without a client ID, email and password accounts still work.
+## Adding Books
+Edit `data/curated.json`. Each book has a name, author, aliases (including names in Indian scripts), themes and its adaptations (title and year). Reading lists in `data/lists.json` must use the book names exactly as written there.
 
-## Moderation
-Signed-in readers can report reviews and suggest adaptations. Nothing is hidden or published
-automatically: you decide on the Moderate page. Check that a suggestion really is based on
-the book before approving it.
+## Deployment
+GitHub Pages cannot run Python. Use a host that runs Python and has a persistent disk. Set the `.env` values as environment variables, plus `HOST=0.0.0.0`, `HTTPS=1`, `APP_URL` (your website address) and `DB_FILE` (a path on the persistent disk).
 
-## Add books and lists
-- `data/curated.json`: book, author, aliases (include native script), themes, adaptations
-  (title, year, optional `"type": "tv"`, optional `"also"` for other titles TMDB may use).
-- `data/lists.json`: each list names books exactly as written in curated.json.
+## Limitations
+- Some networks block TMDB, so movies may not load.
+- A book label appears on a card only for listed or approved adaptations.
+- The book list needs checking for accuracy.
+- New email addresses are not confirmed at registration.
+- Similar-title matching is rule-based and may sometimes feel loose.
 
-## Put it online
-Use a host with Python and a persistent disk. Set the `.env` values as environment variables,
-plus HOST=0.0.0.0, HTTPS=1, DB_FILE on the persistent disk, and TRUST_PROXY=1 if one reverse
-proxy sits in front. Back up the database file.
-
-## Before opening to the public
-- Add a privacy policy: you store each user's name, email, password hash and (for Google users) Google ID.
-- Add the official TMDB logo to the footer, less prominent than your own name.
-- TMDB's free API is for non-commercial use only.
-- Posters pass through your server, which uses your bandwidth.
-
-## Look and feel
-- Colours and the font are variables at the top of `static/styles.css`. The logo is `static/logo.svg`.
-- Apple devices show SF Pro Rounded. Others use Nunito, bundled in `static/fonts` (licence included).
-- A card shows a book title only for adaptations in `data/curated.json` or approved suggestions.
-  An adaptation missing from both shows no book line until you add it.
-
-## Limits
-- Your server must be able to reach TMDB. Some Indian networks block it.
-- The streaming filter covers subscription, free and ad-supported services in India. It applies
-  to browsing, search (top 30 results), book matches and lists, not the "similar" row on a title page.
-- Spelling correction works against the curated list; other books depend on Open Library.
-- Native-script names are listed for most, not all, Indian-language books.
-- Similar titles are rule-based.
-- Data from the earlier Node version is not carried over.
-- New email addresses are not confirmed at registration. Add that before a large public launch.
+## Credits
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+Book data from Open Library and Wikidata. Streaming availability from JustWatch.
+Nunito font under the SIL Open Font License.
