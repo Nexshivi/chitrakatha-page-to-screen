@@ -1,0 +1,298 @@
+[
+ {
+  "book": "Me Before You",
+  "author": "Jojo Moyes",
+  "themes": [
+   "romance",
+   "disability",
+   "drama"
+  ],
+  "adaptations": [
+   {
+    "title": "Me Before You",
+    "year": 2016
+   }
+  ],
+  "similar": [
+   {
+    "title": "Guzaarish",
+    "year": 2010,
+    "why": "hand pick: quadriplegia and the right to die"
+   },
+   {
+    "title": "Oopiri",
+    "year": 2016,
+    "why": "hand pick: a quadriplegic man and his caretaker"
+   }
+  ],
+  "aliases": []
+ },
+ {
+  "book": "The Fault in Our Stars",
+  "author": "John Green",
+  "themes": [
+   "romance",
+   "illness",
+   "coming of age"
+  ],
+  "adaptations": [
+   {
+    "title": "Dil Bechara",
+    "year": 2020
+   },
+   {
+    "title": "The Fault in Our Stars",
+    "year": 2014
+   }
+  ],
+  "aliases": []
+ },
+ {
+  "book": "Five Point Someone",
+  "author": "Chetan Bhagat",
+  "themes": [
+   "college",
+   "friendship",
+   "comedy"
+  ],
+  "adaptations": [
+   {
+    "title": "3 Idiots",
+    "year": 2009
+   }
+  ],
+  "aliases": []
+ },
+ {
+  "book": "The 3 Mistakes of My Life",
+  "aliases": [
+   "Three Mistakes of My Life"
+  ],
+  "author": "Chetan Bhagat",
+  "themes": [
+   "friendship",
+   "drama"
+  ],
+  "adaptations": [
+   {
+    "title": "Kai Po Che!",
+    "year": 2013
+   }
+  ]
+ },
+ {
+  "book": "2 States",
+  "aliases": [
+   "Two States",
+   "2 States: The Story of My Marriage"
+  ],
+  "author": "Chetan Bhagat",
+  "themes": [
+   "romance",
+   "comedy"
+  ],
+  "adaptations": [
+   {
+    "title": "2 States",
+    "year": 2014
+   }
+  ]
+ },
+ {
+  "book": "Half Girlfriend",
+  "author": "Chetan Bhagat",
+  "themes": [
+   "romance",
+   "college"
+  ],
+  "adaptations": [
+   {
+    "title": "Half Girlfriend",
+    "year": 2017
+   }
+  ],
+  "aliases": []
+ },
+ {
+  "book": "One Night @ the Call Center",
+  "aliases": [
+   "One Night at the Call Center"
+  ],
+  "author": "Chetan Bhagat",
+  "themes": [
+   "comedy",
+   "friendship"
+  ],
+  "adaptations": [
+   {
+    "title": "Hello",
+    "year": 2008
+   }
+  ]
+ },
+ {
+  "book": "Devdas",
+  "author": "Sarat Chandra Chattopadhyay",
+  "themes": [
+   "romance",
+   "drama"
+  ],
+  "adaptations": [
+   {
+    "title": "Devdas",
+    "year": 2002
+   },
+   {
+    "title": "Devdas",
+    "year": 1955
+   },
+   {
+    "title": "Dev.D",
+    "year": 2009,
+    "also": [
+     "Dev D"
+    ]
+   }
+  ],
+  "aliases": [
+   "দেবদাস",
+   "देवदास"
+  ]
+ },
+ {
+  "book": "Parineeta",
+  "author": "Sarat Chandra Chattopadhyay",
+  "themes": [
+   "romance",
+   "drama"
+  ],
+  "adaptations": [
+   {
+    "title": "Parineeta",
+    "year": 2005
+   }
+  ],
+  "aliases": [
+   "পরিণীতা",
+   "परिणीता"
+  ]
+ },
+ {
+  "book": "Calling Sehmat",
+  "author": "Harinder Sikka",
+  "themes": [
+   "thriller",
+   "war"
+  ],
+  "adaptations": [
+   {
+    "title": "Raazi",
+    "year": 2018
+   }
+  ],
+  "aliases": []
+ },
+ {
+  "book": "Sacred Games",
+  "author": "Vikram Chandra",
+  "themes": [
+   "crime",
+   "thriller"
+  ],
+  "adaptations": [
+   {
+    "title": "Sacred Games",
+    "year": 2018,
+    "type": "tv"
+   }
+  ],
+  "aliases": []
+ },
+ {
+  "book": "A Suitable Boy",
+  "author": "Vikram Seth",
+  "themes": [
+   "drama",
+   "romance",
+   "history"
+  ],
+  "adaptations": [
+   {
+    "title": "A Suitable Boy",
+    "year": 2020,
+    "type": "tv"
+   }
+  ],
+  "aliases": []
+ },
+ {
+  "book": "Ponniyin Selvan",
+  "author": "Kalki Krishnamurthy",
+  "themes": [
+   "history",
+   "adventure"
+  ],
+  "adaptations": [
+   {
+    "title": "Ponniyin Selvan: I",
+    "year": 2022
+   },
+   {
+    "title": "Ponniyin Selvan: II",
+    "year": 2023
+   }
+  ],
+  "aliases": [
+   "பொன்னியின் செல்வன்"
+  ]
+ },
+ {
+  "book": "Aadujeevitham",
+  "aliases": [
+   "Goat Days",
+   "The Goat Life",
+   "ആടുജീവിതം"
+  ],
+  "author": "Benyamin",
+  "themes": [
+   "adventure",
+   "drama"
+  ],
+  "adaptations": [
+   {
+    "title": "The Goat Life",
+    "year": 2024
+   }
+  ]
+ },
+ {
+  "book": "Chemmeen",
+  "author": "Thakazhi Sivasankara Pillai",
+  "themes": [
+   "romance",
+   "drama"
+  ],
+  "adaptations": [
+   {
+    "title": "Chemmeen",
+    "year": 1965
+   }
+  ],
+  "aliases": [
+   "ചെമ്മീൻ"
+  ]
+ },
+ {
+  "book": "The Guide",
+  "author": "R. K. Narayan",
+  "themes": [
+   "drama",
+   "romance"
+  ],
+  "adaptations": [
+   {
+    "title": "Guide",
+    "year": 1965
+   }
+  ],
+  "aliases": []
