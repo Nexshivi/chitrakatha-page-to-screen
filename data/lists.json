@@ -1,0 +1,86 @@
+[
+ {
+  "id": "chetan-bhagat",
+  "name": "If you loved Chetan Bhagat",
+  "description": "Campus, love and friendship, from page to screen.",
+  "books": [
+   "Five Point Someone",
+   "The 3 Mistakes of My Life",
+   "2 States",
+   "Half Girlfriend",
+   "One Night @ the Call Center"
+  ]
+ },
+ {
+  "id": "partition",
+  "name": "Partition stories",
+  "description": "Novels of 1947 and the films and series made from them.",
+  "books": [
+   "Pinjar",
+   "Tamas",
+   "Train to Pakistan",
+   "Ice-Candy-Man"
+  ]
+ },
+ {
+  "id": "hindi-urdu",
+  "name": "Hindi and Urdu literature",
+  "description": "From Premchand to Kashinath Singh.",
+  "books": [
+   "Godaan",
+   "Gaban",
+   "Shatranj Ke Khilari",
+   "Suraj Ka Satvan Ghoda",
+   "Yahi Sach Hai",
+   "Kashi Ka Assi",
+   "Teesri Kasam (Maare Gaye Gulfam)",
+   "Umrao Jaan Ada"
+  ]
+ },
+ {
+  "id": "bengali",
+  "name": "Bengali literature",
+  "description": "Tagore, Bibhutibhushan, Sarat Chandra and more.",
+  "books": [
+   "Pather Panchali",
+   "Aparajito",
+   "Chander Pahar",
+   "Nastanirh",
+   "Ghare Baire",
+   "Chokher Bali",
+   "Saheb Bibi Golam",
+   "Aranyer Din Ratri",
+   "Hajar Churashir Maa",
+   "Devdas",
+   "Parineeta"
+  ]
+ },
+ {
+  "id": "malayalam",
+  "name": "Malayalam literature",
+  "description": "Basheer, Thakazhi, Benyamin and others.",
+  "books": [
+   "Aadujeevitham",
+   "Chemmeen",
+   "Mathilukal",
+   "Neelavelicham",
+   "Bhaskara Pattelarum Ente Jeevithavum",
+   "Odayil Ninnu",
+   "Paleri Manikyam"
+  ]
+ },
+ {
+  "id": "tamil",
+  "name": "Tamil literature on screen",
+  "description": "Epics, social novels and hard-hitting stories.",
+  "books": [
+   "Ponniyin Selvan",
+   "Vekkai",
+   "Thunaivan",
+   "Lock Up",
+   "Red Tea",
+   "Thillana Mohanambal",
+   "Sila Nerangalil Sila Manithargal"
+  ]
+ }
+]
