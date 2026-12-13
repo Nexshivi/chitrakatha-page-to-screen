@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chitrakatha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved theme before the page paints
+  (()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}
+  document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})();
+</script>
+<style>
+:root,:root[data-theme=dark]{color-scheme:dark;--font:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;
+  --bg:#1b1110;--panel:#2a1b1a;--text:#fff2ea;--muted:#cfb0a6;--line:#4a302d;--primary:#c9480a;--link:#ff9f68;--accent:#ff7aa2;--star:#ffc94d;--shadow:0 10px 30px rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light;--bg:#fff8f0;--panel:#fff;--text:#2d2420;--muted:#75635b;--line:#f3dccd;--primary:#c9480a;--link:#b53f05;--accent:#c2255c;--star:#a86500;--shadow:0 8px 24px rgba(110,45,10,.12)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);transition:background .25s,color .25s}
+a{color:var(--link)}h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.25}h2{margin-top:34px}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;background:var(--panel);box-shadow:0 2px 14px rgba(80,35,10,.12);padding:10px max(16px,calc((100% - 1200px)/2))}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.brand svg{width:46px;height:46px;border-radius:12px;transition:transform .25s}.brand:hover svg{transform:rotate(-6deg) scale(1.05)}
+.word{font-weight:900;font-size:25px;line-height:1.05}.word b{color:var(--link)}
+.word small{display:block;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;padding:7px 13px;border-radius:99px;font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s}
+nav a:hover{background:var(--bg);color:var(--link)}nav a.on{background:var(--primary);color:#fff}
+.right{margin-left:auto;display:flex;gap:8px;align-items:center}
+button,.btn{font:inherit;font-weight:800;text-decoration:none;cursor:pointer;display:inline-block;white-space:nowrap;color:#fff;background:linear-gradient(135deg,#c9480a,#c2255c);border:1px solid transparent;border-radius:99px;padding:9px 20px;transition:transform .18s,box-shadow .18s}
+button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.ghost{background:var(--bg);color:var(--text);border-color:var(--line)}
+header .btn,header button{padding:7px 15px;font-size:14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main,footer{max-width:1232px;margin:auto;padding:16px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:56px}
+.muted{color:var(--muted)}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:40px 32px;margin-bottom:22px;box-shadow:var(--shadow);
+  background:radial-gradient(420px 280px at 95% 10%,rgba(255,212,59,.55),transparent),linear-gradient(115deg,#c2255c,#d9480f 55%,#e8800a)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:10px;opacity:.55;background:repeating-linear-gradient(90deg,transparent 0 10px,#fff 10px 22px,transparent 22px 32px)}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:6px 0}.eyebrow{margin:0;color:#fff3bf;font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.hero .btn{background:#fff;color:#a63d05}.hero .btn.glass{background:rgba(60,10,15,.25);color:#fff;border-color:rgba(255,255,255,.6)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:100%}
+.bar input[type=search]{flex:1 1 240px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:inherit;font-weight:700;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 15px;cursor:pointer}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:180px;gap:16px;overflow-x:auto;padding:6px 4px 14px}
+.card{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;border-radius:16px;color:#fff;text-decoration:none;box-shadow:var(--shadow);background:linear-gradient(155deg,var(--a),var(--b));transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 0 2px var(--accent),0 18px 34px rgba(0,0,0,.32)}
+.card .big{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;opacity:.35;padding-bottom:40%}
+.shade{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:3px;padding:56px 12px 12px;background:linear-gradient(transparent,rgba(35,8,14,.82) 38%,rgba(35,8,14,.97))}
+.shade strong{font-weight:800;font-size:18px;line-height:1.2}.shade small{color:#f2d9d2}
+.book{font-size:12.5px;line-height:1.35;color:#ffdc6b;font-style:italic}
+.why{font-size:12.5px;color:#ffabc5}
+.badge{position:absolute;z-index:1;top:9px;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px}
+.score{left:9px;background:rgba(35,8,14,.8);color:#ffd43b}.kind{right:9px;background:#ffd43b;color:#3b1d00}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px 18px 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:14px;color:var(--muted)}
+.stat:nth-child(even){border-top-color:var(--accent)}.stat b{display:block;font-size:32px;color:var(--text)}
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.lists a{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:16px;padding:4px 18px;text-decoration:none;color:var(--text);transition:transform .2s}
+.lists a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.review{border-top:1px solid var(--line);padding:12px 0}.stars{color:var(--star)}
+.adapt{display:grid;grid-template-columns:130px 1fr;gap:20px;margin-bottom:20px}.adapt .card{aspect-ratio:2/3}
+.auth{display:grid;grid-template-columns:1fr 1fr;max-width:920px;margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.authart{color:#fff;padding:48px 36px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(300px 260px at 90% 92%,rgba(255,212,59,.6),transparent),linear-gradient(150deg,#a61e4d,#d9480f 65%,#e8800a)}
+.authart svg{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:rotate(-5deg)}
+.authbox{padding:32px 36px;min-width:0}.authbox h1{margin:18px 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:99px;padding:4px}
+.tabs a{text-align:center;padding:8px;border-radius:99px;text-decoration:none;font-weight:800;color:var(--muted)}.tabs a.on{background:var(--primary);color:#fff}
+form.f{display:grid;gap:14px}.field{display:grid;gap:5px;font-weight:700;font-size:14px}
+.field input{width:100%;background:var(--bg);font-weight:400;font-size:16px}
+.pw{display:flex;gap:8px}.pw input{flex:1;min-width:0}.reveal{background:transparent;color:var(--link);border-color:var(--line);border-radius:12px;min-width:72px;padding:6px 12px}
+.forgot{justify-self:end;font-size:14px}.wide{width:100%;padding:12px}.center{text-align:center}
+.note{padding:10px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+@media(max-width:900px){nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media(max-width:700px){.auth{grid-template-columns:1fr}.authart{display:none}.authbox{padding:24px 20px}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rail{grid-auto-columns:150px}.shade strong{font-size:15px}
+  .hero{padding:28px 20px}.word{font-size:21px}.word small{display:none}.brand svg{width:40px;height:40px}.adapt{grid-template-columns:100px 1fr}}
+@media(max-width:420px){header{gap:6px}.word{font-size:17px}.brand svg{width:34px;height:34px}header .btn,header button{padding:5px 8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d6336c"/></linearGradient>
+      <clipPath id="c1"><rect x="10" y="12" width="44" height="9" rx="2.5"/></clipPath><clipPath id="c2"><rect x="10" y="23" width="44" height="8" rx="2"/></clipPath></defs>
+    <rect width="64" height="64" rx="16" fill="url(#lg)"/>
+    <g transform="rotate(-13 11 21)"><g clip-path="url(#c1)"><rect x="10" y="12" width="44" height="9" fill="#ffd43b"/><path fill="#4a1428" d="M16 12h7l-5 9h-7zM30 12h7l-5 9h-7zM44 12h7l-5 9h-7z"/></g></g>
+    <g clip-path="url(#c2)"><rect x="10" y="23" width="44" height="8" fill="#ffd43b"/><path fill="#4a1428" d="M18 23h7l-4.500 8h-7zM32 23h7l-4.500 8h-7zM46 23h7l-4.500 8h-7z"/></g>
+    <path fill="#fff" d="M10 33c8-3 16-2 21 3v20c-5-4-13-5-21-2z"/><path fill="#fff0e0" d="M54 33c-8-3-16-2-21 3v20c5-4 13-5 21-2z"/>
+    <path stroke="#f0a58a" stroke-width="1.600" stroke-linecap="round" fill="none" d="M15 39c4-.8 8-.2 11 1.500M15 44c4-.8 8-.2 11 1.500"/>
+    <path fill="#d6336c" stroke="#d6336c" stroke-width="2" stroke-linejoin="round" d="M39 39.500l10 5-10 5.500z"/>
+  </symbol></defs></svg>
+
+<header>
+  <a class="brand" href="#/" aria-label="Chitrakatha home"><svg><use href="#logo"/></svg><span class="word">Chitra<b>katha</b><small>stories on screen</small></span></a>
+  <nav id="nav">
+    <a href="#/" data-p="home">Discover</a><a href="#/book" data-p="book">Book to screen</a>
+    <a href="#/lists" data-p="lists">Reading lists</a><a href="#/dashboard" data-p="dashboard">Dashboard</a>
+  </nav>
+  <div class="right">
+    <button id="theme" class="ghost" type="button"></button>
+    <a class="btn ghost" href="#/login">Log in</a><a class="btn" href="#/register">Register</a>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <p>Demo with sample data. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+</footer>
+
+<script>
+// ---------- Sample data (the real site gets this from the Python backend) ----------
+// "book" is set only when the title is known to be based on a book.
+const T = [
+ {id:1,t:'3 Idiots',y:2009,l:'Hindi',type:'movie',s:8.4,g:'Comedy',a:'#ff9a3c',b:'#d6336c',book:'Five Point Someone'},
+ {id:2,t:'Raazi',y:2018,l:'Hindi',type:'movie',s:7.7,g:'Thriller',a:'#2b8a8a',b:'#4a1428',book:'Calling Sehmat'},
+ {id:3,t:'Dil Bechara',y:2020,l:'Hindi',type:'movie',s:7.0,g:'Romance',a:'#ff6b81',b:'#7048e8',book:'The Fault in Our Stars'},
+ {id:4,t:'Ponniyin Selvan: I',y:2022,l:'Tamil',type:'movie',s:7.6,g:'History',a:'#e8a53a',b:'#5c2a0e',book:'Ponniyin Selvan'},
+ {id:5,t:'The Goat Life',y:2024,l:'Malayalam',type:'movie',s:7.4,g:'Drama',a:'#e8b563',b:'#8a4b20',book:'Aadujeevitham'},
+ {id:6,t:'Charulata',y:1964,l:'Bengali',type:'movie',s:8.0,g:'Romance',a:'#6a8d73',b:'#3a2430',book:'Nastanirh'},
+ {id:7,t:'Asuran',y:2019,l:'Tamil',type:'movie',s:8.3,g:'Thriller',a:'#c92a2a',b:'#2b0d0d',book:'Vekkai'},
+ {id:8,t:'Pinjar',y:2003,l:'Hindi',type:'movie',s:7.6,g:'History',a:'#b07bb0',b:'#2c2438',book:'Pinjar'},
+ {id:9,t:'Sacred Games',y:2018,l:'Hindi',type:'tv',s:8.5,g:'Crime',a:'#ff7a1a',b:'#3b0d2c',book:'Sacred Games'},
+ {id:10,t:'Dangal',y:2016,l:'Hindi',type:'movie',s:8.3,g:'Drama',a:'#ffb347',b:'#c2255c'},
+ {id:11,t:'Kantara',y:2022,l:'Kannada',type:'movie',s:8.2,g:'Thriller',a:'#6b8e23',b:'#2a1b0a'},
+ {id:12,t:'Panchayat',y:2020,l:'Hindi',type:'tv',s:8.9,g:'Comedy',a:'#ffcf5c',b:'#e8590c'},
+ {id:13,t:'Guzaarish',y:2010,l:'Hindi',type:'movie',s:7.2,g:'Romance',a:'#ff8fa3',b:'#7a1f5c'},
+ {id:14,t:'Oopiri',y:2016,l:'Telugu',type:'movie',s:7.8,g:'Drama',a:'#ffa94d',b:'#a61e4d'},
+];
+const LISTS = [
+ {id:'cb',n:'If you loved Chetan Bhagat',d:'Campus, love and friendship, from page to screen.',ids:[1,3]},
+ {id:'part',n:'Partition stories',d:'Novels of 1947 and the films made from them.',ids:[8]},
+ {id:'ml',n:'Malayalam literature',d:'Basheer, Thakazhi, Benyamin and others.',ids:[5]},
+ {id:'ta',n:'Tamil literature on screen',d:'Epics and hard-hitting social stories.',ids:[4,7]},
+ {id:'bn',n:'Bengali literature',d:'Tagore, Bibhutibhushan, Sarat Chandra and more.',ids:[6]},
+];
+const BOOKS = {'me before you':{name:'Me Before You',author:'Jojo Moyes',ad:{t:'Me Before You',y:2016,l:'English',a:'#ffb347',b:'#c2255c',cast:'Emilia Clarke, Sam Claflin',intl:true},sim:[13,14]},
+ 'five point someone':{name:'Five Point Someone',author:'Chetan Bhagat',ad:T[0],sim:[3,10]},
+ 'ponniyin selvan':{name:'Ponniyin Selvan',author:'Kalki Krishnamurthy',ad:T[3],sim:[5,8]}};
+
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card = t => `<a class="card" href="#/title/${t.id}" style="--a:${t.a};--b:${t.b}">
+  <span class="big" aria-hidden="true">🎬</span>${t.s?`<span class="badge score">★ ${t.s}</span>`:''}${t.type==='tv'?'<span class="badge kind">TV</span>':''}
+  <span class="shade"><strong>${esc(t.t)}</strong><small>${t.y} · ${t.l}</small>${t.book?`<span class="book">📖 ${esc(t.book)}</span>`:''}${t.why?`<span class="why">✓ ${esc(t.why)}</span>`:''}</span></a>`;
+const byId = id => T.find(x => x.id === id);
+
+// ---------- Pages ----------
+const pages = {
+  home() {
+    return `<section class="hero"><p class="eyebrow">Films · Television · Stories</p><h1>Find your next great story</h1>
+      <p>Discover Indian films and shows, and the books behind some of them.</p><p class="row"><a class="btn" href="#/book">Start with a book</a><a class="btn glass" href="#/lists">Browse reading lists</a></p></section>
+      <div class="row bar"><input id="q" type="search" placeholder="Search a film or show" aria-label="Search" style="flex:1 1 240px">
+        <select id="type" aria-label="Type"><option value="">Films and TV</option><option value="movie">Films</option><option value="tv">TV shows</option></select>
+        <select id="lang" aria-label="Language"><option value="">All languages</option>${[...new Set(T.map(x=>x.l))].map(l=>`<option>${l}</option>`).join('')}</select><button id="go" type="button">Search</button></div>
+      <div id="out"></div>`;
+  },
+  book() {
+    return `<h1>From the page to the screen</h1><div class="row bar"><input id="bq" type="search" list="bl" placeholder="Name a novel, e.g. Me Before You" aria-label="Book name" style="flex:1 1 240px">
+      <datalist id="bl">${Object.values(BOOKS).map(b=>`<option value="${esc(b.name)}">`).join('')}</datalist><button id="bg" type="button">Find</button></div><div id="bout"><p class="muted">Try “Me Before You”, “Five Point Someone” or “Ponniyin Selvan”.</p></div>`;
+  },
+  lists(id) {
+    if (id) { const l = LISTS.find(x => x.id === id); return `<p><a href="#/lists">← All lists</a></p><h1>${esc(l.n)}</h1><p class="muted">${esc(l.d)}</p><div class="grid">${l.ids.map(i=>card(byId(i))).join('')}</div>`; }
+    return `<h1>Read it, then watch it</h1><div class="lists">${LISTS.map(l=>`<a href="#/lists/${l.id}"><h3>${esc(l.n)}</h3><p class="muted">${esc(l.d)}</p></a>`).join('')}</div>`;
+  },
+  title(id) {
+    const t = byId(+id) || T[0];
+    return `<div class="adapt"><div class="card" style="--a:${t.a};--b:${t.b}"><span class="big">🎬</span></div><div>
+      <h1 style="margin-top:0">${esc(t.t)}</h1>${t.book?`<p><b>📖 Based on the book</b> <a href="#/book">${esc(t.book)}</a></p>`:''}
+      <p class="muted">${t.y} · ${t.l} · ${t.g} · ★ ${t.s}</p><p>Sample description. The real site shows the story summary, director, cast and streaming options here.</p>
+      <p class="row"><button type="button" class="wl">+ Watchlist</button><button type="button" class="ghost wl">Watched</button></p></div></div>
+      <h2>Reviews</h2><div class="panel"><div class="review"><span class="stars">★★★★★</span> Asha<p>Sample review: warm, funny and easy to rewatch.</p></div>
+      <div class="review"><span class="stars">★★★★☆</span> Ravi<p>Sample review: gripping from start to finish.</p></div></div>
+      <h2>Similar titles</h2><div class="grid">${T.filter(x=>x.id!==t.id&&x.g===t.g||x.l===t.l&&x.id!==t.id).slice(0,4).map(card).join('')}</div>`;
+  },
+  dashboard() {
+    return `<h1>Your dashboard</h1><p class="muted">Sample numbers.</p><div class="stats"><div class="stat"><b>12</b>Watched</div><div class="stat"><b>5</b>On watchlist</div><div class="stat"><b>3</b>Reviews</div><div class="stat"><b>4.3</b>Average rating</div></div>
+      <h2>Watchlist</h2><div class="grid">${[2,5,9].map(i=>card(byId(i))).join('')}</div><h2>Watched</h2><div class="grid">${[1,10,12].map(i=>card(byId(i))).join('')}</div>`;
+  },
+  login() { return auth('login'); },
+  register() { return auth('register'); },
+  forgot() {
+    return wrap(null, 'Forgot password?', 'Enter your email and we will send a reset link.', `<form class="f" data-demo="If an account exists for that email, a reset link is on its way.">${email()}<button class="wide">Send reset link</button><p class="note" hidden></p></form><p class="center"><a href="#/login">← Back to log in</a></p>`);
+  },
+};
+const email = () => `<label class="field">Email<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>`;
+const pwd = (label, name, auto) => `<div class="field"><label for="${name}">${label}</label><div class="pw"><input id="${name}" name="${name}" type="password" required minlength="${auto==='new-password'?8:0}" autocomplete="${auto}"><button type="button" class="reveal" aria-label="Show ${label.toLowerCase()}" data-for="${name}">Show</button></div></div>`;
+function wrap(tab, h, intro, body) {
+  return `<div class="auth"><div class="authart"><svg><use href="#logo"/></svg><h2>Every story has a next scene.</h2><p>Save a watchlist, rate what you see and share the adaptations you know.</p></div>
+    <div class="authbox">${tab?`<nav class="tabs" aria-label="Account"><a href="#/login" class="${tab==='login'?'on':''}">Log in</a><a href="#/register" class="${tab==='register'?'on':''}">Register</a></nav>`:''}<h1>${h}</h1><p class="muted">${intro}</p>${body}</div></div>`;
+}
+function auth(kind) {
+  if (kind === 'login') return wrap('login','Welcome back','Log in to your Chitrakatha account.',
+    `<form class="f" data-demo="Demo only: nothing was sent. The real site logs you in here.">${email()}${pwd('Password','password','current-password')}<a class="forgot" href="#/forgot">Forgot password?</a><button class="wide">Log in</button><p class="note" hidden></p></form><p class="center muted">New here? <a href="#/register">Create an account</a></p>`);
+  return wrap('register','Create your account','It takes less than a minute.',
+    `<form class="f" data-demo="Demo only: nothing was saved. The real site creates your account here.">
+      <label class="field">Display name<input name="name" maxlength="40" autocomplete="nickname"></label>${email()}${pwd('Password','password','new-password')}${pwd('Confirm password','confirm','new-password')}<button class="wide">Register</button><p class="note" hidden></p></form>
+      <p class="center muted">Already have an account? <a href="#/login">Log in</a></p>`);
+}
+
+// ---------- Behaviour ----------
+function bind(name) {
+  if (name === 'home') {
+    const out = $('#out');
+    const show = () => {
+      const q = $('#q').value.trim().toLowerCase(), ty = $('#type').value, lg = $('#lang').value;
+      const list = T.filter(x => (!q || x.t.toLowerCase().includes(q)) && (!ty || x.type === ty) && (!lg || x.l === lg));
+      if (q || ty || lg) { out.innerHTML = `<h2>${list.length} result${list.length===1?'':'s'}</h2>` + (list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<p class="muted">Nothing found. Try a different spelling or filter.</p>'); return; }
+      out.innerHTML = `<h2>Born on the page</h2><div class="rail">${T.filter(x=>x.book).map(card).join('')}</div>
+        <h2>Films</h2><div class="grid">${T.filter(x=>x.type==='movie').map(card).join('')}</div><h2>TV shows</h2><div class="grid">${T.filter(x=>x.type==='tv').map(card).join('')}</div>`;
+    };
+    $('#go').onclick = show; $('#q').onkeydown = e => e.key === 'Enter' && show(); $('#type').onchange = $('#lang').onchange = show; show();
+  }
+  if (name === 'book') {
+    const go = () => {
+      const q = $('#bq').value.trim().toLowerCase(), b = BOOKS[q], out = $('#bout');
+      if (!b) { out.innerHTML = '<p class="muted">Sample data only has three books. Try “Me Before You”.</p>'; return; }
+      const a = b.ad;
+      out.innerHTML = `<p>Book: <b>${esc(b.name)}</b> by ${esc(b.author)}</p><h2>Screen adaptation</h2><div class="adapt"><div class="card" style="--a:${a.a};--b:${a.b}"><span class="big">🎬</span></div>
+        <div><h3 style="margin-top:0">${esc(a.t)} (${a.y})</h3><p class="muted">${a.l}${a.intl?' · Not an Indian production':''}</p><p><b>Cast:</b> ${esc(a.cast||'See the title page')}</p></div></div>
+        <h2>Similar Indian films</h2><div class="chips">${['romance','drama','disability'].map((c,i)=>`<span class="chip ${i<2?'on':''}">${c}</span>`).join('')}</div>
+        <div class="grid">${b.sim.map(i=>({...byId(i),why:'matches your book'})).map(card).join('')}</div>`;
+    };
+    $('#bg').onclick = go; $('#bq').onkeydown = e => e.key === 'Enter' && go();
+  }
+  document.querySelectorAll('.reveal').forEach(b => b.onclick = () => {
+    const i = document.getElementById(b.dataset.for), show = i.type === 'password';
+    i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-label', (show ? 'Hide ' : 'Show ') + b.closest('.field').querySelector('label').textContent.toLowerCase());
+  });
+  document.querySelectorAll('form[data-demo]').forEach(f => f.onsubmit = e => {
+    e.preventDefault();
+    const note = f.querySelector('.note');
+    if (f.confirm && f.confirm.value !== f.password.value) note.textContent = 'The two passwords do not match.';
+    else note.textContent = f.dataset.demo;
+    note.hidden = false;
+  });
+  document.querySelectorAll('.wl').forEach(b => b.onclick = () => { b.textContent = '✓ Added'; });
+}
+function route() {
+  const [, name = '', arg] = location.hash.slice(1).split('/');
+  const key = pages[name || 'home'] ? (name || 'home') : 'home';
+  app.innerHTML = pages[key](arg); bind(key);
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === (key === 'title' ? 'home' : key)));
+  scrollTo(0, 0);
+}
+const themeBtn = $('#theme');
+function themeLabel() { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; themeBtn.textContent = next === 'light' ? '☀️' : '🌙'; themeBtn.setAttribute('aria-label', `Switch to ${next} mode`); }
+themeBtn.onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {} themeLabel(); };
+themeLabel(); addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>
